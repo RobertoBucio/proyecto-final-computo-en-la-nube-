@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Dashboard Inventario</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .sidebar { float: left; width: 200px; }
+    .main { margin-left: 220px; }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <button id="btnVentas">Ventas</button><br/>
+    <button id="btnInventario">Inventario</button><br/>
+    <button id="btnReportes">Reportes</button><br/>
+    <button id="btnLogout">Cerrar sesión</button>
+  </div>
+  <div class="main">
+    <div id="ventasView" class="view">
+      <h2>Registrar venta</h2>
+      <form id="saleForm">
+        <select id="productSelect"></select><br/>
+        <input type="number" id="saleQty" placeholder="Cantidad" required /><br/>
+        <button type="submit">Registrar venta</button>
+      </form>
+      <h3>Historial de ventas</h3>
+      <ul id="salesList"></ul>
+    </div>
+
+    <div id="inventarioView" class="view hidden">
+      <h2>Inventario</h2>
+      <form id="productForm">
+        <input type="text" id="pname" placeholder="Nombre" required /><br/>
+        <input type="number" id="pqty" placeholder="Cantidad" /><br/>
+        <input type="number" id="pcost" placeholder="Precio costo" /><br/>
+        <input type="number" id="psale" placeholder="Precio venta" /><br/>
+        <button type="submit">Agregar/Actualizar</button>
+      </form>
+      <h3>Productos</h3>
+      <ul id="productList"></ul>
+    </div>
+
+    <div id="reportesView" class="view hidden">
+      <h2>Reportes</h2>
+      <button id="btnPreviewWeekly">Previsualizar semanal</button>
+      <button id="btnSendWeekly">Enviar semanal</button><br/><br/>
+      <input id="customEmail" placeholder="Correo destino (opcional)" />
+    </div>
+  </div>
+
+  <script src="js/inventario.js"></script>
+  <script src="js/ventas.js"></script>
+  <script src="js/reportes.js"></script>
+</body>
+</html>
